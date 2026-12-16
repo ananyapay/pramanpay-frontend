@@ -1,0 +1,43 @@
+name: Deploy to Hostinger VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploying code via SSH to VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: 22
+          script: |
+            echo "🚀 Deployment started on VPS..."
+            cd /var/www/codezen
+            
+            git reset --hard
+            git pull origin main
+
+            # 1. Update Backend
+            echo "📦 Building Backend..."
+            cd /var/www/codezen/backend
+            npm install
+            npx prisma generate
+            npm run build
+            pm2 restart ananyapay-api
+
+            # 2. Update Frontend
+            echo "🎨 Building Frontend..."
+            cd /var/www/codezen
+            npm install
+            npm run build
+
+            # 3. Reload Nginx
+            systemctl reload nginx
+
+            echo "✅ Deployment completed successfully!"
