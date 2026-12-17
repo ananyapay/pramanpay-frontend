@@ -1123,7 +1123,7 @@ export default function DashboardPG() {
                                   : "text-muted-foreground hover:text-foreground"
                               }`}
                             >
-                              Consumer Card (1.80%)
+                              Consumer Card
                             </button>
                             <button
                               type="button"
@@ -1134,7 +1134,7 @@ export default function DashboardPG() {
                                   : "text-muted-foreground hover:text-foreground"
                               }`}
                             >
-                              Business / Commercial (2.80%)
+                              Business / Commercial
                             </button>
                           </div>
                         </div>
